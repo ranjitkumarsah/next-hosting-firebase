@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+
+  "build:functions": "next build && cp -r .next public node_modules package.json functions/next && cd functions && npm run build",
+  "deploy": "npm run build:functions && firebase deploy",
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
